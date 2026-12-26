@@ -141,9 +141,6 @@ class DatadogJSONFormatter(json_log_formatter.JSONFormatter):
                 log_entry_dict["usr.name"] = getattr(user, getattr(user, "USERNAME_FIELD", "username"), None)
                 log_entry_dict["usr.email"] = getattr(user, "email", None)
 
-            if getattr(wsgi_request, "session", None) is not None and getattr(wsgi_request.session, "session_key"):
-                log_entry_dict["usr.session_key"] = wsgi_request.session.session_key
-
         if record.exc_info:
             if hasattr(record, "status_code"):
                 log_entry_dict["error.kind"] = record.status_code
